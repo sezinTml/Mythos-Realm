@@ -26,11 +26,6 @@ body {
     font-family: "Playfair Display", serif;
     color: #d4af37;
     background-color: #0d0a07;
-    background-image: url("./assets/images/wallpaper.jpg");
-    background-size: cover;
-    background-position: top;
-    background-repeat: no-repeat;
-    background-attachment: scroll;
 }
 
 /* ÜST MENÜ */

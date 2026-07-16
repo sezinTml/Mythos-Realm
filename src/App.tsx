@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { BookOpen, Sparkles, Volume2, VolumeX, HelpCircle, Info, Lock } from 'lucide-react';
 
-import coverImg from './assets/images/mythos_cover_1784193442457.jpg';
+import coverImg from './assets/images/mythos_cover_updated.jpg';
+import endingCoverImg from './assets/images/mythos_ending_cover.jpg';
 import chaosImg from './assets/images/infinite_chaos_1784193461287.jpg';
 import creationImg from './assets/images/cosmic_creation_1784193475974.jpg';
 import warImg from './assets/images/cosmic_war_1784193488466.jpg';
 import awakeningImg from './assets/images/mystic_awakening_1784193500900.jpg';
 import pegasusImg from './assets/images/winged_guardians_1784193512432.jpg';
 import natureImg from './assets/images/mother_nature_1784193525601.jpg';
+import wallpaperImg from './assets/images/wallpaper.jpg';
 
 interface Story {
   chapterTitle: string;
@@ -302,7 +304,16 @@ export default function App() {
   const t = translations[lang];
 
   return (
-    <div className="relative min-h-screen">
+    <div 
+      className="relative min-h-screen"
+      style={{
+        backgroundImage: `url(${wallpaperImg})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'top center',
+        backgroundRepeat: 'no-repeat',
+        backgroundAttachment: 'scroll'
+      }}
+    >
       {/* Üst Menü */}
       <div className="menu relative">
         {/* Merkez Kısım: Anasayfa ve Hikayeler */}
@@ -680,20 +691,21 @@ export default function App() {
                 <div className="page-number">8</div>
               </div>
               {/* Back side (Hard Cover Back / Ending) */}
-              <div className="back-side paper">
-                <div className="flex flex-col items-center justify-center h-full px-8 text-center bg-radial from-[#1e1710] to-[#0c0a08] border-2 border-[#d4af37] rounded-l-md relative overflow-hidden">
-                  <MagicLights />
-                  <MysticTitle title={t.endText} />
-                  <div className="relative z-10">
+              <div className="back-side paper relative">
+                <img className="full-page-img" src={endingCoverImg} alt="Ending Cover" referrerPolicy="no-referrer" />
+                <div className="story-text-overlay">
+                  <div className="w-full my-auto flex flex-col items-center">
+                    <MagicLights />
+                    <MysticTitle title={t.endText} />
                     <FloatingText text={t.endP} />
+                    <div className="w-12 h-px bg-[#d4af37]/30 my-4 relative z-10"></div>
+                    <p className="font-mystic text-xs md:text-sm tracking-[0.25em] text-center uppercase text-[#e5c158] relative z-10" style={{ textShadow: '0 1px 2px rgba(0,0,0,1), 0 2px 8px rgba(0,0,0,1), 0 0 12px rgba(229,193,88,0.5)' }}>
+                      Mythos Realm
+                    </p>
+                    <p className="text-[#d4af37]/60 text-[10px] mt-1 font-serif-playfair text-center relative z-10">
+                      {t.creator}
+                    </p>
                   </div>
-                  <div className="w-12 h-px bg-[#d4af37]/30 my-4 relative z-10"></div>
-                  <p className="font-mystic text-xs md:text-sm tracking-[0.25em] text-center uppercase text-[#e5c158] relative z-10" style={{ textShadow: '0 1px 2px rgba(0,0,0,1), 0 2px 4px rgba(0,0,0,1)' }}>
-                    Mythos Realm
-                  </p>
-                  <p className="text-[#d4af37]/60 text-[10px] mt-1 font-serif-playfair text-center relative z-10">
-                    {t.creator}
-                  </p>
                 </div>
               </div>
             </div>
