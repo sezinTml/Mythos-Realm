@@ -1,0 +1,6 @@
+{
+  "name": "Mythos Realm Interactive Book",
+  "description": "An immersive, interactive 3D book-flipping experience exploring legendary mythological tales.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
